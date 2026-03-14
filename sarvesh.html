@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHOPSYRA - Your Ultimate Shopping Destination</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f3f3f3;
+            overflow-y: auto; /* Ensures vertical scrolling if content exceeds viewport */
+        }
+        header {
+            background-color: #232f3e;
+            color: white;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .search-bar {
+            display: flex;
+            flex: 1;
+            margin: 0 20px;
+        }
+        .search-bar input {
+            flex: 1;
+            padding: 8px;
+            border: none;
+            border-radius: 4px 0 0 4px;
+        }
+        .search-bar button {
+            padding: 8px 12px;
+            background-color: #febd69;
+            border: none;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+        }
+        .header-right {
+            display: flex;
+            align-items: center;
+        }
+        .cart, .login {
+            margin-left: 20px;
+            cursor: pointer;
+            text-decoration: none;
+            color: white;
+        }
+        .cart::before {
+            content: "🛒 ";
+        }
+        .login::before {
+            content: "👤 ";
+        }
+        .discount-slider {
+            background-color: #febd69;
+            padding: 10px;
+            text-align: center;
+            overflow: hidden;
+            position: relative;
+        }
+        .slider-content {
+            display: flex;
+            animation: slide 10s infinite;
+        }
+        .slider-item {
+            min-width: 100%;
+            padding: 10px;
+        }
+        @keyframes slide {
+            0% { transform: translateX(0); }
+            33% { transform: translateX(-100%); }
+            66% { transform: translateX(-200%); }
+            100% { transform: translateX(0); }
+        }
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+        .product {
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 10px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .product img {
+            max-width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+        .product .features {
+            list-style-type: disc;
+            text-align: left;
+            margin: 10px 0;
+            padding-left: 20px;
+            font-size: 14px;
+            color: #555;
+        }
+        .product .price {
+            font-weight: bold;
+            color: #b12704;
+            margin-top: 10px;
+        }
+        .product .buy-btn {
+            background-color: #ff9900; /* Changed to a different orange shade */
+            color: #232f3e;
+            border: 2px solid #232f3e; /* Added border with dark color */
+            border-radius: 25px; /* Increased for oval shape */
+            padding: 10px 20px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        .product .buy-btn:hover {
+            background-color: #e68a00; /* Darker shade on hover */
+        }
+        footer {
+            background-color: #232f3e;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        .footer-content p {
+            margin: 5px 0;
+        }
+        .footer-content a {
+            color: #febd69;
+            text-decoration: none;
+        }
+        .footer-content a:hover {
+            text-decoration: underline;
+        }
+        .login-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            width: 300px;
+        }
+        .modal-content input {
+            width: 100%;
+            padding: 8px;
+            margin: 10px 0;
+        }
+        .modal-content button {
+            width: 100%;
+            padding: 10px;
+            background-color: #febd69;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">SHOPSYRA</div>
+        <div class="search-bar">
+            <input type="text" placeholder="Search for products...">
+            <button>Search</button>
+        </div>
+        <div class="header-right">
+            <a href="#" class="login" onclick="showLogin()">Login</a>
+            <a href="#" class="cart">Cart (0)</a>
+        </div>
+    </header>
+
+    <div class="discount-slider">
+        <div class="slider-content">
+            <div class="slider-item">🔥 50% OFF on Electronics! Limited Time Offer!</div>
+            <div class="slider-item">🛍️ Free Shipping on Orders Over $50!</div>
+            <div class="slider-item">📱 New Arrivals in Fashion - Up to 30% Discount!</div>
+        </div>
+    </div>
+
+    <section class="products">
+        <div class="product">
+            <img src="https://dianora.in/wp-content/uploads/2023/02/65-webos-4k-smart-tv-1.png" jsaction="" class="sFlh5c FyHeAf iPVvYb" style="max-width: 1000px; height: 250px; margin: 0px; width: 250px;" alt="65 4K UHD SMART TV POWERED BY WEBOS TV" jsname="kn3ccd">
+            <ul class="features">
+                <li>Wireless connectivity</li>
+                <li>Long battery life (up to 10 hours)</li>
+                <li>High-quality sound</li>
+                <li>Compatible with all devices</li>
+            </ul>
+            <h3>Smart TV</h3>
+            <p>Latest gadgets and devices.</p>
+            <p class="price">₹21,499</p>
+            <button class="buy-btn" onclick="buyProduct('Electronics')">Buy Now</button>
+        </div>
+        <div class="product">
+            <img src="https://mahezon.in/cdn/shop/files/Traditional_Indian_Couple_Wear_Same_Matching_Green_Men_Kurta_Pajama_Women_Lehenga_Choli_Dupatta_450x_crop_center.png?v=1755407256" jsaction="" class="sFlh5c FyHeAf iPVvYb" style="max-width: 450px; height: 250px; margin: 0px; width: 250px;" alt="Couple Collections Same Matching Outfits Set Dresses – mahezon" jsname="kn3ccd">
+            <ul class="features">
+                <li>Trendy designs</li>
+                <li>Comfortable fabric</li>
+                <li>Available in multiple sizes</li>
+                <li>Durable and stylish</li>
+            </ul>
+            <h3>Stylish Dress</h3>
+            <p>Trendy clothes and accessories.</p>
+            <p class="price">₹3899</p>
+            <button class="buy-btn" onclick="buyProduct('Fashion')">Buy Now</button>
+        </div>
+        <div class="product">
+            <img src="https://imagecdn.99acres.com//microsite/wp-content/blogs.dir/6161/files/2024/06/Add-Plants.jpg" jsaction="" class="sFlh5c FyHeAf iPVvYb" style="max-width: 564px; width: 240px; height: 250px; margin: 0px;" alt="20+ Budget-friendly Home Decor: Living Room, Small Space" jsname="kn3ccd">
+            <ul class="features">
+                <li>Elegant design</li>
+                <li>Easy to install</li>
+                <li>Made from premium materials</li>
+                <li>Enhances home aesthetics</li>
+            </ul>
+            <h3>Home Decor</h3>
+            <p>Beautiful items for your home.</p>
+            <p class="price">₹2,199</p>
+            <button class="buy-btn" onclick="buyProduct('Home Decor')">Buy Now</button>
+        </div>
+        <div class="product">
+          <img src="https://images.squarespace-cdn.com/content/v1/5876279bbebafb82a7c81c00/f4e17d6a-81db-4a04-9bda-63c86c517778/IMG_3105.jpg" jsaction="" class="sFlh5c FyHeAf iPVvYb" style="max-width: 2500px; width: 245px; height: 250px; margin: 0px;" alt="The Death of Books — Beervana" jsname="kn3ccd">
+            <ul class="features">
+                <li>Wide variety of genres</li>
+                <li>High-quality printing</li>
+                <li>Engaging stories</li>
+                <li>Perfect for all ages</li>
+            </ul>
+            <h3>Books</h3>
+            <p>Wide range of books and novels.</p>
+            <p class="price">₹599</p>
+            <button class="buy-btn" onclick="buyProduct('Books')">Buy Now</button>
+        </div>
+        <div class="product">
+          <img src="https://www.cheggindia.com/wp-content/uploads/2025/01/gk-226301-importance-of-sports-v2-1024x683.jpg" jsaction="" class="sFlh5c FyHeAf iPVvYb" style="max-width: 1024px; width: 245px; height: 203px; margin: 0px;" alt="The Importance of Sports: 10 Benefits for Physical &amp; Mental Health" jsname="kn3ccd">
+            <ul class="features">
+                <li>Durable construction</li>
+                <li>Lightweight and ergonomic</li>
+                <li>Suitable for all skill levels</li>
+                <li>High performance</li>
+            </ul>
+            <h3>Sports</h3>
+            <p>Equipment for all your sports needs.</p>
+            <p class="price">₹1,799</p>
+            <button class="buy-btn" onclick="buyProduct('Sports')">Buy Now</button>
+        </div>
+        <div class="product">
+           <img src="https://rukminim2.flixcart.com/image/480/640/xif0q/makeup-kit/8/j/o/all-in-one-wedding-beauty-kit-swiss-beauty-original-imagk8puf6hajthm.jpeg?q=90" jsaction="" class="sFlh5c FyHeAf iPVvYb" style="max-width: 480px; width: 245px; height: 201px; margin: 0px;" alt="स्विस ब्यूटी All-In-One Wedding Beauty Kit - Face, Eye and Lip makeup  products" jsname="kn3ccd">
+            <ul class="features">
+                <li>Natural ingredients</li>
+                <li>Suitable for all skin types</li>
+                <li>Long-lasting effect</li>
+                <li>Hypoallergenic</li>
+            </ul>
+            <h3>Beauty</h3>
+            <p>Cosmetics and skincare products.</p>
+            <p class="price">₹3599</p>
+            <button class="buy-btn" onclick="buyProduct('Beauty')">Buy Now</button>
+        </div>
+        <!-- Added more products to enable scrolling -->
+        <div class="product">
+           <img src="https://rotimatic.com/cdn/shop/articles/22must-have-kitchen.webp?v=1754891064" jsaction="" class="sFlh5c FyHeAf iPVvYb" style="max-width: 1600px; width: 245px; height: 133px; margin: 10px 0px;" alt="22 Must-Have Kitchen Appliances for 2025 - Rotimatic" jsname="kn3ccd">
+            <ul class="features">
+                <li>Stainless steel material</li>
+                <li>Easy to clean</li>
+                <li>Energy efficient</li>
+                <li>Modern design</li>
+            </ul>
+            <h3>Kitchen Appliances</h3>
+            <p>Essential tools for your kitchen.</p>
+            <p class="price">₹3,499</p>
+            <button class="buy-btn" onclick="buyProduct('Kitchen Appliances')">Buy Now</button>
+        </div>
+        <div class="product">
+           <img src="https://m.media-amazon.com/images/I/61Ny+lQg+TL._AC_UF1000,1000_QL80_.jpg" jsaction="" class="sFlh5c FyHeAf iPVvYb" style="max-width: 1000px; width: 245px; height: 245px; margin: 0px;" alt="Wembley Rc Monster Truck| Remote Control Car for Kids| Rock Crawler 5  Function 1:18 RC Car Toys for Boys| 2WD Off-Road High Speed Remote Toys for  Kids ..." jsname="kn3ccd">
+            <ul class="features">
+                <li>Educational and fun</li>
+                <li>Safe for children</li>
+                <li>Vibrant colors</li>
+                <li>Durable build</li>
+            </ul>
+            <h3>Toys</h3>
+            <p>Fun toys for kids of all ages.</p>
+            <p class="price">₹1499</p>
+            <button class="buy-btn" onclick="buyProduct('Toys')">Buy Now</button>
+        </div>
+        <div class="product">
+          <img src="https://as2.ae/wp-content/uploads/2024/10/Gadgets-Examples.webp" jsaction="" class="sFlh5c FyHeAf iPVvYb" style="max-width: 900px; width: 245px; height: 203px; margin: 0px;" alt="101 Gadgets Examples That You Should Know!" jsname="kn3ccd">
+            <ul class="features">
+                <li>Smart features</li>
+                <li>Compact size</li>
+                <li>Fast charging</li>
+                <li>User-friendly interface</li>
+            </ul>
+            <h3>Gadgets</h3>
+            <p>Innovative gadgets for everyday use.</p>
+            <p class="price">₹6,999</p>
+            <button class="buy-btn" onclick="buyProduct('Gadgets')">Buy Now</button>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2026 SHOPSYRA. All rights reserved.</p>
+            <p>Contact Us: +91 920925XXXX</p>
+            <p>Or via Gmail: <a href="mailto:shopsyra@gmail.com">shopsyra@gmail.com</a></p>
+        </div>
+    </footer>
+
+    <div id="loginModal" class="login-modal">
+        <div class="modal-content">
+            <h2>Customer Login</h2>
+            <input type="email" placeholder="Email">
+            <input type="password" placeholder="Password">
+            <button onclick="login()">Login</button>
+            <button onclick="closeLogin()">Close</button>
+        </div>
+    </div>
+
+    <script>
+        function showLogin() {
+            document.getElementById('loginModal').style.display = 'flex';
+        }
+        function closeLogin() {
+            document.getElementById('loginModal').style.display = 'none';
+        }
+        function login() {
+            alert('Login functionality not implemented yet.');
+            closeLogin();
+        }
+        function buyProduct(productName) {
+            alert(`Added ${productName} to cart!`);
+            // Here you can implement actual cart functionality
+        }
+    </script>
+</body>
+</html>
